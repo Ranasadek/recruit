@@ -1,0 +1,523 @@
+body {
+  overflow-x: hidden;
+  /* This might be causing issues if you have horizontal overflow from content. Consider removing if not explicitly needed, or only apply on specific elements. */
+}
+
+/* General Styling - Ensure consistency with your site's overall theme */
+body {
+  background-color: rgb(203, 213, 227); /* Keeping your body background color */
+  font-family: "Inter", sans-serif; /* Consistent font */
+  color: #333;
+}
+
+.error {
+  color: red;
+  font-size: 14px;
+}
+
+/* Profile Container (from profile.php) - Keeping as is unless specified */
+.profile-container {
+  max-width: 1262px;
+  margin: 74px auto;
+  background: #fff;
+  padding: 94px;
+  border-radius: 12px; /* Added for consistency */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Added for consistency */
+}
+
+.vertical-line {
+  border-left: 2px solid gainsboro;
+  min-height: 84%;
+  position: absolute;
+  left: 58%; /* Adjust based on new layout needs if it changes */
+}
+
+.top-right-btn {
+  position: absolute;
+  top: -10px; /* Adjust as needed */
+  right: 10px;
+  background: none;
+  border: none;
+  color: gray;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.basic-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-container {
+  display: flex;
+  gap: 10px;
+}
+
+.profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+/* Original vertical-line was problematic, let's keep the one above for profile.php */
+/* button.btn.btn-success.btn-lg { ... } - Keeping as is from your file */
+/* button.top-right-btn { ... } - Keeping as is from your file */
+
+/* --- Navbar Redesign --- */
+.navbar {
+  /* Subtle modern gradient (less saturated, less sharp angle) */
+  background: linear-gradient(
+    135deg,
+    #3a7bd5,
+    #3a7bd5
+  ); /* Soft blue to slightly darker blue */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* More pronounced, modern shadow */
+  padding: 12px 30px; /* More generous padding */
+  align-items: center;
+  position: sticky; /* Make it stick to the top */
+  top: 0;
+  z-index: 1000; /* Ensure it stays on top of other content */
+}
+
+.navbar-brand {
+  margin-left: 0; /* Remove hardcoded left margin, let flexbox handle it */
+  display: flex; /* Allow flex properties for logo alignment */
+  align-items: center;
+  padding: 0; /* Remove default padding from brand */
+}
+
+.navbar-brand img {
+  height: 50px; /* Control height with px, not % */
+  width: auto;
+  transition: transform 0.3s ease-out; /* Smoother hover effect */
+}
+
+.navbar-brand img:hover {
+  transform: scale(1.05); /* More subtle zoom on hover */
+}
+
+.nav-link {
+  font-size: 1.05rem; /* Slightly smaller for balance */
+  color: #e0e0e0; /* Lighter grey for better contrast on blue */
+  font-weight: 500; /* Medium weight */
+  transition: color 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+  padding: 8px 15px; /* Add some padding for clickable area */
+  border-radius: 8px; /* Slightly rounded corners for links */
+  display: flex; /* For icon alignment */
+  align-items: center;
+}
+
+.nav-link:hover {
+  color: #ffffff; /* White on hover */
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.15
+  ); /* Subtle light background on hover */
+  transform: translateY(-2px); /* Slight lift effect */
+}
+
+.nav-link .fas,
+.nav-link .fa-solid {
+  /* Target both fas and fa-solid for icons */
+  margin-right: 8px; /* Space between icon and text */
+  font-size: 18px; /* Consistent icon size */
+  color: inherit; /* Inherit color from parent nav-link */
+}
+
+.navbar-toggler {
+  border: none;
+  padding: 0; /* Remove default padding */
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+  /* White/light gray hamburger icon */
+}
+
+.nav-item {
+  margin: 0 5px; /* Reduce horizontal margin slightly */
+}
+
+/* Active Nav Item Indicator (Optional but modern) */
+.navbar-nav .nav-item .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Notification Bell & Badge */
+.nav-item .dropdown-toggle {
+  position: relative; /* For positioning the badge */
+}
+
+#notification-count {
+  position: absolute;
+  top: 0px; /* Adjust as needed */
+  right: 0px; /* Adjust as needed */
+  padding: 0.3em 0.6em; /* Make badge slightly larger */
+  border-radius: 50%; /* Ensure it's perfectly round */
+  font-size: 0.7em; /* Smaller font for count */
+  background-color: #dc3545; /* Red color for unread count */
+  border: 1px solid #3a7bd5; /* Border to stand out against nav background */
+}
+
+/* Notifications Dropdown */
+#notification-list {
+  width: 300px; /* Slightly narrower dropdown for consistency */
+  max-height: 350px; /* Cap height to prevent super long dropdowns */
+  overflow-y: auto; /* Scroll if content exceeds max-height */
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  padding: 10px;
+}
+
+#notification-list .dropdown-item {
+  white-space: normal; /* Allow text wrapping */
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 5px;
+  transition: background-color 0.2s ease;
+}
+
+#notification-list .dropdown-item:hover {
+  background-color: #e9f0fa; /* Light background on hover */
+}
+
+#notification-list .dropdown-item .fw-bold {
+  color: #333;
+}
+
+#notification-list .dropdown-item .small.text-muted {
+  font-size: 0.8em;
+}
+
+/* User Profile Dropdown */
+#navbarDropdown {
+  display: flex;
+  align-items: center;
+}
+
+#navbarDropdown .fas.fa-user-circle {
+  font-size: 20px;
+  margin-right: 8px;
+}
+
+.dropdown-menu {
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  padding: 10px 0;
+}
+
+.dropdown-item {
+  padding: 8px 15px;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #e9f0fa;
+}
+
+/* Modals and Hero Section - Keeping as is from your navBarStyle.css */
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.8) !important;
+}
+
+.hero-section {
+  background: linear-gradient(90deg, rgb(62, 110, 181), rgb(50, 102, 181));
+  color: #fff;
+  padding: 4rem 0;
+}
+
+.hero-section h1 {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.hero-section p {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.hero-section .form-control {
+  border-radius: 0.5rem;
+  border: none;
+}
+
+.hero-section .btn-primary {
+  background-color: #ffc107;
+  border: none;
+  color: #000;
+  font-weight: bold;
+}
+
+.hero-section .btn-primary:hover {
+  background-color: #e0a800;
+}
+
+.hero-section .form-select {
+  border-radius: 0.5rem;
+}
+
+/* Card Styles from index.php - Merged for completeness, ensure consistency */
+.card {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.card .fa {
+  color: #6610f2; /* This color might clash, consider adjusting */
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #343a40;
+}
+
+.card-text {
+  font-size: 1rem;
+  color: #6c757d;
+}
+
+/* Footer Styles */
+footer {
+  background-color: #343a40;
+  color: white;
+  padding: 20px 0;
+}
+
+footer a {
+  color: #17a2b8;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* General styling for the job card container (from index.php) */
+.card {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.search-results-container .display {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.col {
+  flex: 1 1 calc(33.333% - 20px);
+  max-width: 33.333%;
+}
+
+@media (max-width: 768px) {
+  .col {
+    flex: 1 1 calc(50% - 20px);
+    max-width: calc(50% - 20px);
+  }
+}
+
+@media (max-width: 576px) {
+  .col {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .job-card {
+    margin: 0 auto;
+    padding: 15px;
+  }
+}
+
+/* Apply button size (from previous fix) */
+.btn-apply-now {
+  width: auto; /* Reset width to auto for natural sizing */
+  padding: 10px 15px; /* Adjust padding to desired size */
+  font-size: 0.9rem; /* Adjust font size */
+}
+
+.apply-btn {
+  margin-top: 15px;
+  background-color: rgb(62, 110, 181);
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.apply-btn:hover {
+  background-color: rgb(62, 110, 181);
+}
+
+.modal-content {
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  background-color: rgb(62, 110, 181);
+  color: #fff;
+  border-bottom: none;
+  border-radius: 1rem 1rem 0 0;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.btn-close {
+  background-color: #fff;
+  opacity: 0.8;
+}
+
+.btn-close:hover {
+  opacity: 1;
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+.form-label {
+  font-weight: bold;
+  color: #495057;
+}
+
+.form-control {
+  border-radius: 0.5rem;
+  border: 1px solid #ced4da;
+  transition: box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 5px rgba(102, 16, 242, 0.5);
+  border-color: rgb(62, 110, 181);
+}
+
+.btn-primary {
+  background-color: rgb(62, 110, 181);
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: bold;
+}
+
+.btn-primary:hover {
+  background-color: rgb(62, 110, 181);
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: bold;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+.text-center button {
+  margin: 0 10px;
+}
+
+#employerToggleLinks p {
+  margin: 0.5rem 0;
+  text-align: center;
+}
+
+#employerToggleLinks a {
+  color: rgb(62, 110, 181);
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+#employerToggleLinks a:hover {
+  color: rgb(62, 110, 181);
+  text-decoration: underline;
+}
+
+#toggleLinks p {
+  margin: 0.5rem 0;
+  text-align: center;
+}
+
+#toggleLinks a {
+  color: rgb(62, 110, 181);
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+#toggleLinks a:hover {
+  color: rgb(62, 110, 181);
+  text-decoration: underline;
+}
+
+.card-body i {
+  color: rgb(62, 110, 181);
+}
+
+.card.expired {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-color: #f5c6cb;
+}
+
+/* Refined Nav Item Icon/Text Alignment */
+.nav-item a i {
+  font-size: 1.1em; /* Slightly larger icons */
+  margin-right: 8px; /* Consistent spacing */
+  color: inherit; /* Inherit color from nav-link */
+}
+
+.nav-item span {
+  font-weight: 500; /* Medium weight */
+  font-size: 1rem; /* Standard font size */
+  font-family: "Inter", sans-serif;
+}
+
+.col-md-5.text-center.position-relative {
+  margin-top: 37px; /* Keep this if needed for profile.php layout */
+}
+
+/* Additional styling for the main button in index.php (e.g. "Create Job Posting") */
+.btn-primary.btn-action {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+.btn-primary.btn-action:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+.btn-action {
+  border-radius: 50px;
+  font-weight: 500;
+}

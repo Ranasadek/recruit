@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recruit - Technical Skills Verification</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #e7f3fe; /* Light blue background */
+        color: #333;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      .container {
+        background-color: #ffffff; /* White container background */
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 700px;
+        text-align: center;
+      }
+
+      h2 {
+        color: #0056b3; /* Dark blue for headings */
+        margin-bottom: 25px;
+      }
+
+      label {
+        font-weight: bold;
+        color: #0056b3;
+        margin-right: 10px;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      select#skill {
+        padding: 10px 15px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+        min-width: 200px;
+        margin-bottom: 20px;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+      }
+
+      button,
+      input[type="submit"] {
+        background-color: #007bff; /* Primary blue for buttons */
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+        margin-top: 10px;
+      }
+
+      button:hover,
+      input[type="submit"]:hover {
+        background-color: #0056b3; /* Darker blue on hover */
+        transform: translateY(-2px);
+      }
+
+      button:active,
+      input[type="submit"]:active {
+        transform: translateY(0);
+      }
+
+      #quizForm {
+        margin-top: 30px;
+      }
+
+      .question-block {
+        background-color: #f8f9fa; /* Light grey for question blocks */
+        margin-bottom: 25px;
+        padding: 20px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        text-align: left;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .question-block p:first-child {
+        /* Question X: */
+        font-weight: bold;
+        color: #0056b3;
+        margin-bottom: 5px;
+      }
+
+      .question-block p {
+        /* Question text */
+        margin-bottom: 15px;
+        line-height: 1.6;
+      }
+
+      textarea {
+        width: calc(100% - 22px); /* Full width minus padding */
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        min-height: 80px;
+        margin-bottom: 10px;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+      }
+
+      .result {
+        font-weight: bold;
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 5px;
+        white-space: pre-line; /* Keep line breaks from PHP */
+      }
+
+      .result-correct {
+        background-color: #d4edda; /* Green for correct */
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .result-incorrect {
+        background-color: #f8d7da; /* Red for incorrect */
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      .result-unanswered {
+        background-color: #fff3cd; /* Yellow for unanswered */
+        color: #856404;
+        border: 1px solid #ffeeba;
+      }
+
+      #questionArea .generating {
+        color: #0056b3;
+        font-size: 18px;
+        padding: 20px;
+      }
+
+      #submitBtn {
+        /* Initially hidden */
+        display: none;
+        margin: 20px auto 0 auto; /* Center button */
+      }
+
+      #finalScore {
+        font-size: 20px;
+        font-weight: bold;
+        color: #0056b3;
+        margin-top: 30px;
+        padding: 15px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 600px) {
+        .container {
+          padding: 20px;
+        }
+        h2 {
+          font-size: 24px;
+        }
+        select#skill,
+        button,
+        input[type="submit"] {
+          width: 100%;
+          box-sizing: border-box;
+        }
+        .question-block {
+          padding: 15px;
+        }
+      }
+      #timerDisplay.low-time {
+        color: #ffc107 !important; /* Amber/Yellow for low time */
+        animation: pulse-orange 1.5s infinite;
+      }
+
+      #timerDisplay.critical-time {
+        color: #dc3545 !important; /* Red for critical time */
+        animation: pulse-red 1s infinite;
+      }
+
+      @keyframes pulse-orange {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(255, 193, 7, 0);
+        }
+        100% {
+          box_shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+        }
+      }
+
+      @keyframes pulse-red {
+        0% {
+          box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+        }
+        100% {
+          box_shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+        }
+      }
+
+      #timerArea {
+        /* You can add more styles here if needed, e.g., border */
+        border: 1px solid #e0e0e0;
+        padding: 15px;
+        border-radius: 8px;
+        background-color: #ffffff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      }
+      /* Style for the "Pasting is disabled" message */
+      .paste-disabled-msg {
+        color: #dc3545; /* Red color */
+        font-size: 0.9em;
+        margin-top: 5px;
+        display: block; /* Ensures it's on its own line */
+        text-align: left; /* Align with the textarea */
+        padding-left: 10px; /* Match textarea padding */
+        visibility: hidden; /* Hidden by default */
+        min-height: 1.2em; /* Reserve space to prevent layout shifts */
+      }
+
+      /* --- Instructions Specific Styles --- */
+      #instructionsContainer {
+        margin-top: 30px;
+        background-color: #f5f6fa; /* Light grey, matching instructions page */
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        text-align: left; /* Align text within instructions container */
+        opacity: 1; /* Start visible */
+        transition: opacity 0.5s ease-out, transform 0.5s ease-out; /* For smooth fade/slide out */
+      }
+
+      #instructionsContainer.fade-out {
+        opacity: 0;
+        transform: translateY(-20px); /* Slightly slide up */
+      }
+
+      #instructionsContainer h3 {
+        /* Changed from h1 to h3 to fit existing page hierarchy */
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #273c75; /* Dark blue from instructions page */
+        text-align: center; /* Center instructions heading */
+      }
+
+      #instructionsContainer ul {
+        line-height: 1.8;
+        padding-left: 20px;
+        list-style-type: disc; /* Ensure bullet points */
+      }
+
+      #instructionsContainer li {
+        margin-bottom: 10px;
+        color: #444; /* Slightly darker text for readability */
+      }
+
+      #instructionsContainer .warning {
+        margin-top: 20px;
+        color: #c23616;
+        font-weight: bold;
+        text-align: center; /* Center warning message */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Technical Skills Verification</h2>
+
+      <div class="setup-section">
+        <label for="skill">Choose a skill to be assessed on:</label>
+        <select id="skill">
+          <option value="Python">Python</option>
+          <option value="SQL">SQL</option>
+        </select>
+        <br />
+        <button onclick="startTest()">Begin Assessment</button>
+      </div>
+
+      <div id="instructionsContainer">
+        <h3>Exam Instructions</h3>
+        <ul>
+          <li>The exam consists of 5 technical questions.</li>
+          <li>
+            Some questions are multiple choice, others require written answers.
+          </li>
+          <li>For MCQs, select the option number (e.g., 1, 2, 3...).</li>
+          <li>Do not refresh or close the page during the test.</li>
+          <li>You will see your score after submitting the last question.</li>
+        </ul>
+        <p class="warning">
+          ⚠️ Exiting full screen at any time will automatically submit your
+          answers and end the test.
+        </p>
+      </div>
+      <div
+        id="timerArea"
+        style="text-align: center; margin: 20px 0; display: none"
+      >
+        <h3 style="margin-bottom: 5px; color: #0056b3">Time Remaining</h3>
+        <div
+          id="timerDisplay"
+          style="
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            min-width: 120px;
+          "
+        >
+          20:00
+        </div>
+      </div>
+
+      <form id="quizForm" onsubmit="submitAnswers(event)">
+        <div id="questionArea"></div>
+        <button type="submit" id="submitBtn">Evaluate Answers</button>
+      </form>
+
+      <div id="finalScore"></div>
+    </div>
+
+    <script>
+      // === NEW CODE TO DISABLE PASSED SKILLS START ===
+      document.addEventListener("DOMContentLoaded", async function () {
+        try {
+          // Fetch the skills the user has already taken
+          const response = await fetch("get_user_skills.php");
+          const data = await response.json();
+          const takenSkills = data.skills || [];
+
+          if (takenSkills.length > 0) {
+            const skillDropdown = document.getElementById("skill");
+            // Loop through all <option> elements in the dropdown
+            for (let option of skillDropdown.options) {
+              // If the option's value is in the list of taken skills, disable it
+              if (takenSkills.includes(option.value)) {
+                option.disabled = true;
+                option.textContent += " (Completed)";
+              }
+            }
+          }
+        } catch (error) {
+          console.error("Could not fetch user's verified skills:", error);
+        }
+      });
+      const totalQuestions = 5;
+      window.questions = []; // MODIFIED: Attach to window
+      window.skill = ""; // MODIFIED: Attach to window
+
+      // Timer Variables
+      window.timerInterval; // MODIFIED: Attach to window
+      window.timeLeftInSeconds = 20 * 60; // MODIFIED: Attach to window
+      window.quizActive = false; // MODIFIED: Attach to window
+
+      // --- UTILITY AND DISPLAY FUNCTIONS ---
+      function updateTimerDisplay() {
+        const timerDisplayEl = document.getElementById("timerDisplay");
+        if (!timerDisplayEl) return;
+
+        const minutes = Math.floor(window.timeLeftInSeconds / 60); // MODIFIED
+        let seconds = window.timeLeftInSeconds % 60; // MODIFIED
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+        timerDisplayEl.textContent = `${minutes}:${seconds}`;
+
+        timerDisplayEl.classList.remove("low-time", "critical-time");
+        if (window.timeLeftInSeconds <= 0) {
+          // MODIFIED
+          timerDisplayEl.textContent = "Time's Up!";
+          timerDisplayEl.classList.add("critical-time");
+        } else if (window.timeLeftInSeconds <= 60) {
+          // MODIFIED
+          timerDisplayEl.classList.add("critical-time");
+        } else if (window.timeLeftInSeconds <= 5 * 60) {
+          // MODIFIED
+          timerDisplayEl.classList.add("low-time");
+        }
+      }
+
+      function disableQuizInputs(isTimeUp = false) {
+        console.log("disableQuizInputs called. isTimeUp:", isTimeUp);
+        const textareas = document.querySelectorAll("#quizForm textarea");
+        textareas.forEach((textarea) => {
+          textarea.disabled = true;
+        });
+        const submitButton = document.getElementById("submitBtn");
+        if (submitButton) {
+          submitButton.disabled = true;
+          if (isTimeUp) {
+            submitButton.innerText = "Time's Up - Evaluating...";
+          } else {
+            submitButton.innerText = "Evaluating...";
+          }
+        }
+        const beginButton = document.querySelector(".setup-section button");
+        const skillSelect = document.getElementById("skill");
+        if (beginButton) beginButton.disabled = true;
+        if (skillSelect) skillSelect.disabled = true;
+      }
+
+      function enableSetupControls() {
+        console.log("enableSetupControls called.");
+        const beginButton = document.querySelector(".setup-section button");
+        const skillSelect = document.getElementById("skill");
+        if (beginButton) beginButton.disabled = false;
+        if (skillSelect) skillSelect.disabled = false;
+
+        const timerAreaEl = document.getElementById("timerArea");
+        if (timerAreaEl) timerAreaEl.style.display = "none";
+      }
+
+      // --- CORE QUIZ LOGIC ---
+      async function startTest() {
+        console.log("startTest called");
+
+        // NEW: Fade out and remove instructions
+        const instructions = document.getElementById("instructionsContainer");
+        if (instructions) {
+          instructions.classList.add("fade-out"); // Add class for animation
+          // Remove from DOM after animation completes (adjust timeout as needed)
+          setTimeout(() => {
+            instructions.style.display = "none";
+            instructions.remove(); // Completely remove element from DOM
+          }, 500); // Should match CSS transition duration
+        }
+        // END NEW
+
+        window.skill = document.getElementById("skill").value; // MODIFIED
+        // ================== ADD THIS CHECK TO PREVENT RETAKES ==================
+        const skillDropdown = document.getElementById("skill");
+        const selectedOption =
+          skillDropdown.options[skillDropdown.selectedIndex];
+
+        if (selectedOption.disabled) {
+          alert(
+            "You have already completed the test for this skill and cannot retake it."
+          );
+          return; // Stop the function from continuing
+        }
+        // ========================== END OF NEW BLOCK ==========================
+        window.questions = []; // MODIFIED
+        const questionArea = document.getElementById("questionArea");
+        const timerAreaEl = document.getElementById("timerArea");
+        const finalScoreEl = document.getElementById("finalScore");
+        const submitBtnEl = document.getElementById("submitBtn");
+
+        const beginButton = document.querySelector(".setup-section button");
+        const skillSelect = document.getElementById("skill");
+
+        if (beginButton) beginButton.disabled = true;
+        if (skillSelect) skillSelect.disabled = true;
+
+        questionArea.innerHTML =
+          "<div class='generating'>Generating Questions... Please wait.</div>";
+        if (finalScoreEl) finalScoreEl.innerHTML = "";
+        if (submitBtnEl) {
+          submitBtnEl.style.display = "none";
+          submitBtnEl.disabled = true;
+        }
+
+        if (window.timerInterval) clearInterval(window.timerInterval); // MODIFIED
+        window.timeLeftInSeconds = 20 * 60; // MODIFIED
+        window.quizActive = false; // MODIFIED
+        if (timerAreaEl) {
+          timerAreaEl.style.display = "none";
+        }
+        updateTimerDisplay();
+
+        try {
+          for (let i = 0; i < totalQuestions; i++) {
+            const res = await fetch(
+              "get_question.php?skill=" + encodeURIComponent(window.skill)
+            ); // MODIFIED
+            if (!res.ok) {
+              throw new Error(`HTTP error! status: ${res.status}`);
+            }
+            const data = await res.json();
+            if (data.question) {
+              window.questions.push(data.question); // MODIFIED
+            } else {
+              console.warn(
+                `Question ${i + 1} from API was empty or malformed for skill: ${
+                  window.skill
+                }`, // MODIFIED
+                data
+              );
+              window.questions.push(
+                "Failed to load question. Please try again."
+              ); // MODIFIED
+            }
+          }
+        } catch (error) {
+          questionArea.innerHTML =
+            "<div class='generating'>Error generating questions. Please check your connection or API key and try again.</div>";
+          console.error("Error fetching questions:", error);
+          // Re-enable start button and skill select if error occurs
+          document.querySelector(".setup-section button").disabled = false;
+          document.getElementById("skill").disabled = false;
+          return; // Stop execution if questions can't be fetched
+        }
+        // Re-enable start button and skill select after questions are loaded (or failed)
+        document.querySelector(".setup-section button").disabled = false;
+        document.getElementById("skill").disabled = false;
+
+        renderQuestions();
+        startQuizTimer();
+      }
+
+      function renderQuestions() {
+        console.log("renderQuestions called");
+        const container = document.getElementById("questionArea");
+        container.innerHTML = "";
+
+        window.questions.forEach((q, index) => {
+          // MODIFIED
+          const block = document.createElement("div");
+          block.className = "question-block";
+          block.innerHTML = `
+                <p><strong>Question ${index + 1}:</strong></p>
+                <p>${q}</p>
+                <textarea rows="4" name="answer${index}" id="answerTextarea${index}" placeholder="Write your answer here..."></textarea>
+                <span class="paste-disabled-msg" id="pasteMsg${index}"></span>
+                <div class="result" id="result${index}"></div>
+            `;
+
+          const textarea = block.querySelector(`#answerTextarea${index}`);
+
+          if (textarea) {
+            const pasteMessageSpan = block.querySelector(`#pasteMsg${index}`);
+            textarea.addEventListener("paste", function (e) {
+              e.preventDefault();
+              // Display message to the user that pasting is disabled
+              if (pasteMessageSpan) {
+                pasteMessageSpan.innerText = "Pasting is disabled.";
+                pasteMessageSpan.style.visibility = "visible"; // Make it visible
+              }
+            });
+            textarea.addEventListener("copy", function (e) {
+              e.preventDefault();
+            });
+            textarea.addEventListener("cut", function (e) {
+              e.preventDefault();
+            });
+            textarea.addEventListener("input", function () {
+              // Hide the paste message when the user starts typing
+              if (pasteMessageSpan) {
+                pasteMessageSpan.style.visibility = "hidden"; // Hide it
+              }
+            });
+          }
+          container.appendChild(block);
+        });
+
+        const submitBtnEl = document.getElementById("submitBtn");
+        if (window.questions.length > 0 && submitBtnEl) {
+          // MODIFIED
+          submitBtnEl.style.display = "block";
+          submitBtnEl.disabled = false;
+          submitBtnEl.innerText = "Evaluate Answers";
+          submitBtnEl.onclick = null;
+        }
+      }
+
+      function startQuizTimer() {
+        console.log("startQuizTimer called");
+        window.quizActive = true; // MODIFIED
+        const timerAreaEl = document.getElementById("timerArea");
+        if (timerAreaEl) {
+          timerAreaEl.style.display = "block";
+        }
+        // timeLeftInSeconds is reset in startTest()
+        updateTimerDisplay();
+
+        window.timerInterval = setInterval(() => {
+          // MODIFIED
+          if (!window.quizActive) {
+            // MODIFIED
+            clearInterval(window.timerInterval); // MODIFIED
+            return;
+          }
+          window.timeLeftInSeconds--; // MODIFIED
+          updateTimerDisplay();
+
+          if (window.timeLeftInSeconds < 0) {
+            // MODIFIED
+            clearInterval(window.timerInterval); // MODIFIED
+            window.quizActive = false; // MODIFIED
+
+            alert(
+              "Time's up! Your answers will now be submitted automatically."
+            );
+
+            const submitBtn = document.getElementById("submitBtn");
+            const questionArea = document.getElementById("questionArea");
+
+            if (
+              questionArea.innerHTML !== "" &&
+              submitBtn &&
+              submitBtn.style.display === "block"
+            ) {
+              console.log("Timer ended, auto-submitting.");
+              disableQuizInputs(true);
+              submitAnswers(null);
+            } else {
+              console.log(
+                "Timer ended, but quiz not in a submittable state or elements missing."
+              );
+              enableSetupControls();
+            }
+          }
+        }, 1000);
+      }
+
+      async function submitAnswers(event) {
+        if (event && typeof event.preventDefault === "function") {
+          event.preventDefault();
+        }
+        console.log("submitAnswers called. Event:", event ? "Manual" : "Timer");
+
+        const wasTimeUp = window.timeLeftInSeconds < 0; // MODIFIED
+
+        if (window.quizActive) {
+          // MODIFIED
+          clearInterval(window.timerInterval); // MODIFIED
+        }
+        window.quizActive = false; // MODIFIED
+
+        if (!wasTimeUp) {
+          disableQuizInputs(false);
+        } else if (
+          document.getElementById("submitBtn").innerText !==
+          "Time's Up - Evaluating..."
+        ) {
+          disableQuizInputs(true);
+        }
+
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn)
+          console.log(
+            "Submit button text after disabling inputs:",
+            submitBtn.innerText
+          );
+
+        const answers = [];
+        for (let i = 0; i < window.questions.length; i++) {
+          // MODIFIED
+          const textarea = document.querySelector(`textarea[name=answer${i}]`);
+          const ans = textarea ? textarea.value.trim() : "";
+          textarea.disabled = true; // Disable textarea after submission
+          answers.push({ question: window.questions[i], user_answer: ans }); // MODIFIED
+        }
+        console.log("Collected answers:", answers);
+
+        let score = 0;
+        console.log("Initial score:", score);
+
+        for (let i = 0; i < answers.length; i++) {
+          const resultDiv = document.getElementById(`result${i}`);
+          if (resultDiv) resultDiv.innerHTML = "<i>Evaluating answer...</i>";
+          console.log(
+            `Evaluating Question ${i + 1}: "${
+              answers[i].question
+            }" with answer: "${answers[i].user_answer}"`
+          );
+
+          try {
+            const payload = {
+              skill: window.skill, // MODIFIED
+              question: answers[i].question,
+              user_answer: answers[i].user_answer,
+            };
+            console.log("Sending to evaluate_answer.php:", payload);
+
+            const res = await fetch("evaluate_answer.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+
+            console.log(`Response status for Q${i + 1}: ${res.status}`);
+            let responseTextForError = ""; // Store response text in case it's not JSON
+            if (!res.ok) {
+              responseTextForError = await res.text();
+              console.error(
+                `HTTP error for Q${i + 1}! status: ${
+                  res.status
+                }, response text: ${responseTextForError}`
+              );
+              throw new Error(`HTTP error! status: ${res.status}`);
+            }
+
+            const data = await res.json(); // This might fail if responseTextForError wasn't JSON
+            console.log(`Data received for Q${i + 1}:`, data);
+
+            const result = data.result?.trim().toLowerCase() || "error";
+            const explanation = data.explanation || "No explanation provided.";
+            const correctAnswerFromAPI = data.correct_answer || "";
+
+            console.log(`Q${i + 1} - API Result: ${result}`);
+
+            if (resultDiv) {
+              resultDiv.className = "result";
+              if (result === "unanswered") {
+                resultDiv.classList.add("result-unanswered");
+                resultDiv.innerText = `⚪ Unanswered: ${explanation}`;
+              } else if (result === "correct") {
+                score++;
+                console.log(
+                  `Score incremented for Q${i + 1}. New score: ${score}`
+                );
+                resultDiv.classList.add("result-correct");
+                resultDiv.innerText = `✅ Correct Answer!`;
+              } else if (result === "incorrect") {
+                resultDiv.classList.add("result-incorrect");
+                let feedbackText = `❌ Incorrect. ${explanation}`;
+                if (correctAnswerFromAPI) {
+                  feedbackText += `\nCorrect Answer: ${correctAnswerFromAPI}`;
+                }
+                resultDiv.innerText = feedbackText;
+              } else {
+                resultDiv.classList.add("result-incorrect");
+                resultDiv.innerText = `⚠️ Evaluation issue. API said: "${
+                  data.result || "Unknown Error"
+                }". ${explanation}`;
+                console.error(
+                  "Unexpected API result for question " + (i + 1) + ":",
+                  data
+                );
+              }
+            }
+          } catch (error) {
+            console.error(
+              `Error submitting/processing answer for question ${i + 1}:`,
+              error
+            );
+            if (resultDiv) {
+              resultDiv.className = "result result-incorrect";
+              resultDiv.innerText =
+                "⚠️ Could not evaluate this answer. Network or server error.";
+            }
+          }
+        }
+
+        console.log("Final score:", score);
+        if (document.getElementById("finalScore"))
+          document.getElementById(
+            "finalScore"
+          ).innerText = `Final Score: ${score} / ${totalQuestions}`;
+        // ================== ADD THIS BLOCK TO SAVE THE SCORE ==================
+        try {
+          // Send the data to the server
+          const response = await fetch("verified_skills.php", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              skill: window.skill, // The skill selected at the start
+              final_score: score, // The final score calculated
+            }),
+          });
+
+          const result = await response.json();
+
+          // Log the result to the browser's console for debugging
+          if (result.success) {
+            console.log("Skill and score saved successfully to the database!");
+          } else {
+            console.error(
+              "Failed to save skill:",
+              result.error || "An unknown error occurred on the server."
+            );
+          }
+        } catch (error) {
+          console.error("Error sending score to server:", error);
+        }
+        if (submitBtn) {
+          if (wasTimeUp) {
+            submitBtn.innerText = "Time Was Up - Return to Home";
+          } else {
+            submitBtn.innerText = "Answers Submitted - Return to Home";
+          }
+          submitBtn.disabled = false;
+          submitBtn.onclick = () => (window.location.href = "../index.php"); // MODIFIED: Changed from index.php to ../index.php because it's in a subfolder
+          console.log("Final button state set, onclick assigned.");
+        } else {
+          window.enableSetupControls();
+          console.log("Submit button not found, enabling setup controls.");
+        }
+      }
+    </script>
+    <script src="quiz_fullscreen.js"></script>
+  </body>
+</html>
